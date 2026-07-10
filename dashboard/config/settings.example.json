@@ -1,0 +1,15 @@
+{
+  "dashboard_title": "Open Connectivity Audit",
+  "dashboard_subtitle": "Offline-first cellular signal survey dashboard",
+  "organization": "",
+  "default_project_code": "DEFAULT",
+  "default_project_name": "Connectivity Survey",
+  "default_area_name": "Survey Area",
+  "default_country": "",
+  "default_latitude": 0.0,
+  "default_longitude": 0.0,
+  "default_zoom": 2,
+  "enable_online_basemap": true,
+  "tile_url": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+  "tile_attribution": "© OpenStreetMap contributors"
+}

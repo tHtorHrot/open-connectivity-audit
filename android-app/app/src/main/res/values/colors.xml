@@ -1,0 +1,13 @@
+<resources>
+    <color name="primary">#0F766E</color>
+    <color name="primary_dark">#115E59</color>
+    <color name="accent">#F59E0B</color>
+    <color name="surface">#F8FAFC</color>
+    <color name="card">#FFFFFF</color>
+    <color name="text_primary">#0F172A</color>
+    <color name="text_secondary">#475569</color>
+    <color name="success">#15803D</color>
+    <color name="danger">#B91C1C</color>
+    <color name="warning">#B45309</color>
+    <color name="border">#CBD5E1</color>
+</resources>

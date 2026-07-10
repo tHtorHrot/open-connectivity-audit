@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent" android:background="@color/surface" android:orientation="vertical" android:padding="14dp">
+    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/point_map" android:textColor="@color/text_primary" android:textSize="24sp" android:textStyle="bold"/>
+    <TextView android:id="@+id/tvMapInfo" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="Internal map without a basemap. Points are projected from GPS coordinates." android:textColor="@color/text_secondary" android:textSize="13sp"/>
+    <org.openconnectivity.audit.PointMapView android:id="@+id/pointMap" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:layout_marginTop="10dp" android:background="@drawable/card_bg"/>
+    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text="Green ≥ -90 dBm · Yellow -91 to -100 · Red &lt; -100 · Grey without RSRP" android:textColor="@color/text_secondary" android:textSize="12sp"/>
+    <Button android:id="@+id/btnOpenLatestMap" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:background="@drawable/button_secondary" android:text="Open Latest Point in Map App" android:textAllCaps="false"/>
+    <Button android:id="@+id/btnMapBack" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:background="@drawable/button_secondary" android:text="@string/back" android:textAllCaps="false"/>
+</LinearLayout>

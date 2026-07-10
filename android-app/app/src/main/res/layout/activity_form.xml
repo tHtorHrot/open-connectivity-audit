@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent" android:background="@color/surface">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="18dp">
+        <TextView android:id="@+id/tvFormTitle" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/add_measurement" android:textColor="@color/text_primary" android:textSize="24sp" android:textStyle="bold"/>
+        <TextView android:id="@+id/tvProjectInfo" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="5dp" android:textColor="@color/primary_dark" android:textSize="14sp" android:textStyle="bold"/>
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="For 4G/5G, the primary radio metrics are required. For a complete blindspot, select No service." android:textColor="@color/text_secondary" android:textSize="13sp"/>
+
+        <TextView style="@style/SectionLabel" android:text="Measurement identity"/>
+        <EditText android:id="@+id/etSurveyor" style="@style/FormInput" android:hint="Surveyor name" android:inputType="textPersonName"/>
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
+            <EditText android:id="@+id/etRoute" style="@style/FormInputHalf" android:layout_marginEnd="5dp" android:hint="Route code, for example R01" android:inputType="textCapCharacters"/>
+            <EditText android:id="@+id/etPoint" style="@style/FormInputHalf" android:layout_marginStart="5dp" android:hint="Point code, for example P01" android:inputType="textCapCharacters"/>
+        </LinearLayout>
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" android:orientation="horizontal">
+            <TextView android:id="@+id/tvMeasuredAt" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:layout_marginTop="8dp" android:background="@drawable/card_bg" android:textColor="@color/text_primary" android:textSize="14sp"/>
+            <Button android:id="@+id/btnUseNow" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="8dp" android:layout_marginTop="8dp" android:background="@drawable/button_secondary" android:text="Use current time" android:textAllCaps="false"/>
+        </LinearLayout>
+
+        <TextView style="@style/SectionLabel" android:text="GPS location"/>
+        <Button android:id="@+id/btnGps" android:layout_width="match_parent" android:layout_height="wrap_content" android:background="@drawable/button_primary" android:text="Capture / Update GPS" android:textAllCaps="false" android:textColor="#FFFFFF" android:textStyle="bold"/>
+        <TextView android:id="@+id/tvGpsStatus" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="7dp" android:text="GPS not captured." android:textColor="@color/text_secondary" android:textSize="13sp"/>
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
+            <EditText android:id="@+id/etLatitude" style="@style/FormInputThird" android:layout_marginEnd="4dp" android:focusable="false" android:hint="Latitude"/>
+            <EditText android:id="@+id/etLongitude" style="@style/FormInputThird" android:layout_marginStart="4dp" android:layout_marginEnd="4dp" android:focusable="false" android:hint="Longitude"/>
+            <EditText android:id="@+id/etAccuracy" style="@style/FormInputThird" android:layout_marginStart="4dp" android:focusable="false" android:hint="Accuracy m"/>
+        </LinearLayout>
+
+        <TextView style="@style/SectionLabel" android:text="Cellular network"/>
+        <EditText android:id="@+id/etOperator" style="@style/FormInput" android:hint="Mobile operator name" android:inputType="textCapWords"/>
+        <Spinner android:id="@+id/spNetwork" style="@style/FormSpinner"/>
+        <EditText android:id="@+id/etBand" style="@style/FormInput" android:hint="Band, for example B3 - 1800 MHz or n78" android:inputType="textCapCharacters"/>
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
+            <EditText android:id="@+id/etCi" style="@style/FormInputHalf" android:layout_marginEnd="5dp" android:hint="CI / NCI" android:inputType="text"/>
+            <EditText android:id="@+id/etPci" style="@style/FormInputHalf" android:layout_marginStart="5dp" android:hint="PCI, 0–1007" android:inputType="number"/>
+        </LinearLayout>
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
+            <EditText android:id="@+id/etRsrp" style="@style/FormInputThird" android:layout_marginEnd="4dp" android:hint="RSRP" android:inputType="numberDecimal|numberSigned"/>
+            <EditText android:id="@+id/etRsrq" style="@style/FormInputThird" android:layout_marginStart="4dp" android:layout_marginEnd="4dp" android:hint="RSRQ" android:inputType="numberDecimal|numberSigned"/>
+            <EditText android:id="@+id/etSinr" style="@style/FormInputThird" android:layout_marginStart="4dp" android:hint="SINR/SNR" android:inputType="numberDecimal|numberSigned"/>
+        </LinearLayout>
+        <TextView android:id="@+id/tvNetworkHint" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:text="Copy values from the primary serving cell in your network-monitoring app." android:textColor="@color/text_secondary" android:textSize="12sp"/>
+
+        <Button android:id="@+id/btnSave" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="22dp" android:background="@drawable/button_primary" android:text="Save on Phone" android:textAllCaps="false" android:textColor="#FFFFFF" android:textSize="16sp" android:textStyle="bold"/>
+        <Button android:id="@+id/btnCancel" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:layout_marginBottom="24dp" android:background="@drawable/button_secondary" android:text="Cancel" android:textAllCaps="false" android:textColor="@color/text_primary"/>
+    </LinearLayout>
+</ScrollView>

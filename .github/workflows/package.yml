@@ -1,0 +1,34 @@
+name: Package release assets
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Version without the v prefix
+        required: true
+        default: 1.0.0
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Create clean ZIP assets
+        run: python tools/package_release.py --version "${{ inputs.version }}" --output dist
+
+      - name: Upload packaged assets
+        uses: actions/upload-artifact@v4
+        with:
+          name: open-connectivity-audit-v${{ inputs.version }}
+          path: dist/*
+          if-no-files-found: error

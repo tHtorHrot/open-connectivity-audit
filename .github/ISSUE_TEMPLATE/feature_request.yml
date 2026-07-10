@@ -1,0 +1,29 @@
+name: Feature request
+description: Propose a general-purpose improvement
+title: "[Feature]: "
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Field or user problem
+      description: Explain the practical problem rather than only the requested UI.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+  - type: checkboxes
+    id: generic
+    attributes:
+      label: General applicability
+      options:
+        - label: This feature is not tied to one country, operator, or administrative area.
+          required: true

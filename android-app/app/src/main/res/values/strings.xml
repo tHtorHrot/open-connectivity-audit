@@ -1,0 +1,15 @@
+<resources>
+    <string name="app_name">Open Connectivity Audit</string>
+    <string name="app_tagline">Offline cellular signal data collection</string>
+    <string name="settings">Settings</string>
+    <string name="save_settings">Save Settings</string>
+    <string name="back">Back</string>
+    <string name="add_measurement">Add Measurement</string>
+    <string name="stored_data">Stored Data</string>
+    <string name="point_map">Point Distribution Map</string>
+    <string name="sync_to_laptop">Sync Data to Laptop</string>
+    <string name="project_and_server_settings">Project, Surveyor, and Server Settings</string>
+    <string name="ready_offline">The app is ready to work offline.</string>
+    <string name="no_service">No service</string>
+    <string name="emergency_only">Emergency only</string>
+</resources>

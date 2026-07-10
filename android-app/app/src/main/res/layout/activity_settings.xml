@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent" android:background="@color/surface">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="18dp">
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/settings" android:textColor="@color/text_primary" android:textSize="24sp" android:textStyle="bold"/>
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="Project settings are stored on the phone and included with every record." android:textColor="@color/text_secondary" android:textSize="13sp"/>
+
+        <TextView style="@style/SectionLabel" android:text="Survey project"/>
+        <EditText android:id="@+id/etProjectCode" style="@style/FormInput" android:hint="Project code, for example CITY-2026" android:inputType="textCapCharacters"/>
+        <EditText android:id="@+id/etProjectName" style="@style/FormInput" android:hint="Project name" android:inputType="textCapSentences"/>
+        <EditText android:id="@+id/etAreaName" style="@style/FormInput" android:hint="Survey area name" android:inputType="textCapWords"/>
+        <EditText android:id="@+id/etCountry" style="@style/FormInput" android:hint="Country or region" android:inputType="textCapWords"/>
+
+        <TextView style="@style/SectionLabel" android:text="Surveyor"/>
+        <EditText android:id="@+id/etDefaultSurveyor" style="@style/FormInput" android:hint="Surveyor name" android:inputType="textPersonName"/>
+
+        <TextView style="@style/SectionLabel" android:text="Laptop server address"/>
+        <EditText android:id="@+id/etServerUrl" style="@style/FormInput" android:hint="http://192.168.137.1:5000" android:inputType="textUri"/>
+        <Button android:id="@+id/btnTestServer" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:background="@drawable/button_secondary" android:text="Test API V3 Server" android:textAllCaps="false"/>
+        <TextView android:id="@+id/tvTestResult" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text="Not tested." android:textColor="@color/text_secondary" android:textSize="13sp"/>
+        <Button android:id="@+id/btnSaveSettings" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="18dp" android:background="@drawable/button_primary" android:text="@string/save_settings" android:textAllCaps="false" android:textColor="#FFFFFF" android:textStyle="bold"/>
+        <Button android:id="@+id/btnSettingsBack" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:background="@drawable/button_secondary" android:text="@string/back" android:textAllCaps="false"/>
+    </LinearLayout>
+</ScrollView>

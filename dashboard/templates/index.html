@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0f172a">
+  <title>Open Connectivity Audit</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <h1 id="dashboardTitle">Open Connectivity Audit</h1>
+      <p id="dashboardSubtitle">Offline-first cellular signal survey dashboard</p>
+    </div>
+    <div class="topbar-actions">
+      <span class="api-version">v{{ app_version }} · API V3</span>
+      <div id="serverStatus" class="status-pill">Checking server...</div>
+    </div>
+  </header>
+
+  <main class="app-shell">
+    <aside class="panel form-panel">
+      <section class="project-banner">
+        <strong id="activeProjectName">Connectivity Survey</strong>
+        <span id="activeAreaName">Survey Area</span>
+      </section>
+
+      <section class="summary-grid" aria-label="Data summary">
+        <article><strong id="sumTotal">0</strong><span>Total records</span></article>
+        <article><strong id="sumPoor">0</strong><span>Poor signal</span></article>
+        <article><strong id="sumNoService">0</strong><span>No service</span></article>
+        <article><strong id="sumOperator">0</strong><span>Operator</span></article>
+      </section>
+
+      <form id="measurementForm" autocomplete="off">
+        <div class="section-title">
+          <div>
+            <h2>Manual Entry</h2>
+            <p>Backup method for adding or correcting records directly from the laptop.</p>
+          </div>
+          <span id="gpsBadge" class="badge neutral">GPS not captured</span>
+        </div>
+
+        <div class="field-row two">
+          <label>Project code
+            <input id="project_code" required placeholder="PROJECT-01" maxlength="60">
+          </label>
+          <label>Project name
+            <input id="project_name" required placeholder="Connectivity Survey">
+          </label>
+        </div>
+        <div class="field-row two">
+          <label>Survey area
+            <input id="area_name" required placeholder="City, village, campus, or study area">
+          </label>
+          <label>Country/region
+            <input id="country" placeholder="Example Country">
+          </label>
+        </div>
+
+        <div class="field-row two">
+          <label>Surveyor name
+            <input id="surveyor" required placeholder="Example: Alex">
+          </label>
+          <label>Measurement time
+            <input id="measured_at" type="datetime-local" required>
+          </label>
+        </div>
+
+        <div class="field-row two">
+          <label>Route code
+            <input id="route_code" required placeholder="R01" maxlength="40">
+          </label>
+          <label>Point code
+            <input id="point_code" required placeholder="P01" maxlength="40">
+          </label>
+        </div>
+
+        <div class="field-row three">
+          <label>Latitude
+            <input id="latitude" type="number" step="any" required placeholder="-6.xxxxxx">
+          </label>
+          <label>Longitude
+            <input id="longitude" type="number" step="any" required placeholder="120.xxxxxx">
+          </label>
+          <label>GPS accuracy (m)
+            <input id="accuracy" type="number" step="any" min="0.1" required>
+          </label>
+        </div>
+
+        <div class="button-row">
+          <button class="button secondary" type="button" id="getLocationBtn">Capture Laptop GPS</button>
+          <button class="button secondary" type="button" id="useMapCenterBtn">Use Map Centre</button>
+        </div>
+        <p class="hint" id="gpsHint">Primary field measurements should use the Android app. This form is a backup.</p>
+
+        <hr>
+
+        <div class="field-row two">
+          <label>Mobile operator
+            <input id="operator" required placeholder="Operator name, for example Vodafone or Orange">
+          </label>
+          <label>Network technology
+            <select id="network_type" required>
+              <option value="">Select technology</option>
+              <option value="NO_SERVICE">No service</option>
+              <option value="EMERGENCY_ONLY">Emergency only</option>
+              <option value="2G">2G / GSM</option>
+              <option value="3G">3G / UMTS</option>
+              <option value="4G_LTE">4G / LTE</option>
+              <option value="4G_LTE_A">4G+ / LTE-A</option>
+              <option value="5G_NSA">5G NSA</option>
+              <option value="5G_SA">5G SA</option>
+              <option value="UNKNOWN">Unknown</option>
+            </select>
+          </label>
+        </div>
+
+        <div id="radioFields">
+          <div class="field-row three">
+            <label>Band
+              <input id="band" placeholder="B3 - 1800 MHz atau n78">
+            </label>
+            <label>CI / NCI
+              <input id="ci" inputmode="numeric" placeholder="231004990">
+            </label>
+            <label>PCI
+              <input id="pci" type="number" min="0" max="1007" step="1" placeholder="442">
+            </label>
+          </div>
+
+          <div class="field-row three signal-fields">
+            <label>RSRP (dBm)
+              <input id="rsrp" type="number" min="-170" max="-20" step="any" placeholder="-99">
+            </label>
+            <label>RSRQ (dB)
+              <input id="rsrq" type="number" min="-60" max="20" step="any" placeholder="-12">
+            </label>
+            <label>SINR/SNR (dB)
+              <input id="sinr" type="number" min="-60" max="100" step="any" placeholder="5">
+            </label>
+          </div>
+        </div>
+        <p id="radioHint" class="hint">For 4G/5G, copy values from the primary serving cell in your network-monitoring app.</p>
+
+        <button class="button primary full" type="submit" id="saveBtn">Save Manual Record</button>
+      </form>
+
+      <section class="tools-section">
+        <h2>Data and Survey Boundaries</h2>
+        <div class="button-row wrap">
+          <a id="exportCsvLink" class="button secondary" href="/export.csv">Export CSV</a>
+          <a class="button secondary" href="/backup.db">Back Up Database</a>
+          <a class="button secondary" href="/backup-all.zip">Complete Backup</a>
+        </div>
+        <form id="boundaryForm" class="upload-row">
+          <input id="boundaryFile" type="file" accept=".geojson,.json,application/geo+json,application/json">
+          <button class="button secondary" type="submit">Upload GeoJSON for Active Project</button>
+          <button class="button danger-text" id="deleteBoundaryBtn" type="button">Delete Active Project Boundary</button>
+        </form>
+        <p class="hint">GeoJSON is optional. Use an official administrative boundary or a documented working boundary.</p>
+      </section>
+
+      <details class="settings-box">
+        <summary>Dashboard and Default Project Settings</summary>
+        <form id="settingsForm" class="detail-content">
+          <label>Dashboard title
+            <input id="cfg_dashboard_title" required>
+          </label>
+          <label>Subtitle
+            <input id="cfg_dashboard_subtitle">
+          </label>
+          <label>Organization
+            <input id="cfg_organization" placeholder="University, community, or organization">
+          </label>
+          <div class="field-row two">
+            <label>Project code default
+              <input id="cfg_default_project_code" required>
+            </label>
+            <label>Project name default
+              <input id="cfg_default_project_name" required>
+            </label>
+          </div>
+          <div class="field-row two">
+            <label>Default area
+              <input id="cfg_default_area_name" required>
+            </label>
+            <label>Country/region default
+              <input id="cfg_default_country">
+            </label>
+          </div>
+          <div class="field-row three">
+            <label>Initial latitude
+              <input id="cfg_default_latitude" type="number" step="any" required>
+            </label>
+            <label>Initial longitude
+              <input id="cfg_default_longitude" type="number" step="any" required>
+            </label>
+            <label>Initial zoom
+              <input id="cfg_default_zoom" type="number" min="2" max="20" required>
+            </label>
+          </div>
+          <label class="checkbox-label settings-checkbox"><input id="cfg_enable_online_basemap" type="checkbox"> Enable online OpenStreetMap basemap</label>
+          <button class="button primary full" type="submit">Save Settings</button>
+        </form>
+      </details>
+    </aside>
+
+    <section class="workspace">
+      <div class="map-toolbar">
+        <label>Project
+          <select id="projectFilter"><option value="">All projects</option></select>
+        </label>
+        <label>Operator
+          <select id="operatorFilter"><option value="">All operators</option></select>
+        </label>
+        <label>Route
+          <select id="routeFilter"><option value="">All routes</option></select>
+        </label>
+        <label>Surveyor
+          <select id="surveyorFilter"><option value="">All surveyors</option></select>
+        </label>
+        <label>Network
+          <select id="networkFilter"><option value="">All networks</option></select>
+        </label>
+        <label class="search-label">Search
+          <input id="searchFilter" placeholder="Project, route, point, CI, operator...">
+        </label>
+        <label class="checkbox-label"><input id="osmToggle" type="checkbox" checked> OSM basemap</label>
+        <button class="button small secondary" id="fitDataBtn" type="button">Fit Data</button>
+      </div>
+
+      <div id="map" class="map" aria-label="Audit results map">
+        <div id="tileLayer" class="tile-layer"></div>
+        <svg id="mapOverlay" class="map-overlay" aria-hidden="true"></svg>
+        <div class="map-crosshair" aria-hidden="true"></div>
+        <div class="map-controls">
+          <button type="button" id="zoomIn" aria-label="Zoom in">+</button>
+          <button type="button" id="zoomOut" aria-label="Zoom out">−</button>
+        </div>
+        <div class="legend">
+          <div><i class="dot excellent"></i> ≥ -80</div>
+          <div><i class="dot good"></i> -81 s.d. -90</div>
+          <div><i class="dot medium"></i> -91 s.d. -100</div>
+          <div><i class="dot poor"></i> &lt; -100</div>
+          <div><i class="dot unknown"></i> no RSRP data</div>
+        </div>
+        <div id="mapAttribution" class="map-attribution">© OpenStreetMap contributors</div>
+        <div id="mapPopup" class="map-popup hidden"></div>
+      </div>
+
+      <section class="table-card">
+        <div class="section-title table-title">
+          <div>
+            <h2>Latest Records</h2>
+            <p id="lastUpdated">No data yet</p>
+          </div>
+          <div class="button-row">
+            <span id="filterCount" class="badge neutral">0 records shown</span>
+            <button class="button small secondary" id="refreshBtn" type="button">Reload</button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Project</th>
+                <th>Waktu</th>
+                <th>Route–Point</th>
+                <th>Operator</th>
+                <th>Network</th>
+                <th>Band</th>
+                <th>CI / PCI</th>
+                <th>RSRP</th>
+                <th>RSRQ</th>
+                <th>SINR</th>
+                <th>Accuracy</th>
+                <th>Surveyor</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody id="dataBody"></tbody>
+          </table>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <div id="toast" class="toast hidden" role="status"></div>
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>

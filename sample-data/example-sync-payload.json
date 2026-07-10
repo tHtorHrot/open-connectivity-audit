@@ -1,0 +1,51 @@
+{
+  "api_version": 3,
+  "measurements": [
+    {
+      "client_uuid": "550e8400-e29b-41d4-a716-446655440000",
+      "project_code": "EXAMPLE",
+      "project_name": "Example Connectivity Survey",
+      "area_name": "Example District",
+      "country": "Example Country",
+      "measured_at": "2026-07-10T09:30:00+07:00",
+      "device_name": "Example Android Device",
+      "surveyor": "Surveyor 1",
+      "route_code": "R01",
+      "point_code": "P01",
+      "latitude": -6.2001,
+      "longitude": 106.8001,
+      "accuracy": 7.5,
+      "operator": "Example Mobile",
+      "network_type": "4G_LTE",
+      "band": "B3 - 1800 MHz",
+      "ci": "231004990",
+      "pci": 442,
+      "rsrp": -99,
+      "rsrq": -12,
+      "sinr": 5
+    },
+    {
+      "client_uuid": "f47ac10b-58cc-4372-a567-0e02b2c3d479",
+      "project_code": "EXAMPLE",
+      "project_name": "Example Connectivity Survey",
+      "area_name": "Example District",
+      "country": "Example Country",
+      "measured_at": "2026-07-10T09:40:00+07:00",
+      "device_name": "Example Android Device",
+      "surveyor": "Surveyor 1",
+      "route_code": "R01",
+      "point_code": "P02",
+      "latitude": -6.1997,
+      "longitude": 106.8008,
+      "accuracy": 8.2,
+      "operator": "Example Mobile",
+      "network_type": "NO_SERVICE",
+      "band": "",
+      "ci": "",
+      "pci": null,
+      "rsrp": null,
+      "rsrq": null,
+      "sinr": null
+    }
+  ]
+}

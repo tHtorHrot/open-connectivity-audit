@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+title: Open Connectivity Audit
+message: If you use this software in research, education, or community mapping, please cite the repository and the version used.
+type: software
+version: 1.0.0
+date-released: 2026-07-10
+license: MIT
+repository-code: https://github.com/tHtorHrot/open-connectivity-audit
+keywords:
+  - cellular connectivity
+  - digital blindspot
+  - offline survey
+  - Android
+  - GIS
+  - RSRP
+  - RSRQ
+  - SINR
